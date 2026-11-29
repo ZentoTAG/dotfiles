@@ -21,5 +21,16 @@ source ~/.config/fish/functions/copy.fish
 #   alias cleanup='sudo pacman -Rns (pacman -Qtdq)'
 # который перекрывает нашу функцию cleanup. Удаляем алиас и загружаем функцию.
 functions -e cleanup 2>/dev/null
+
+function ls --wraps eza --description 'ls via eza, compact grid'
+    eza --icons --group-directories-first $argv
+end
+function la --wraps eza --description 'ls with hidden files'
+    eza -a --icons --group-directories-first $argv
+end
+function ll --wraps eza --description 'long listing'
+    eza -l --icons --group-directories-first --git $argv
+end
+
 source ~/.config/fish/functions/cleanup.fish
 zoxide init fish | source
