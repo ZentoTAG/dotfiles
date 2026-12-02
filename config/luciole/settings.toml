@@ -5,6 +5,7 @@ color_scheme = "auto"
 directories_first = true
 hidden_last = false
 show_hidden = true
+show_preview = false
 sidebar_width = 160
 sort_by = "size"
 sort_descending = true
