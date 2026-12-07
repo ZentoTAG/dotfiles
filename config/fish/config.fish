@@ -5,12 +5,16 @@ end
 
 cd $HOME
 # ============================================
-# АВТОЗАПУСК HYPRLAND
+# АВТОЗАПУСК HYPRLAND ОТКЛЮЧЁН
 # ============================================
-if status is-login && test -z "$WAYLAND_DISPLAY" && test (tty) = /dev/tty1
-    sleep 2
-    exec start-hyprland
-end
+# Запуском DE/WM теперь управляет Noctalia Greeter.
+# Этот блок нельзя выполнять для niri-session и других сессий:
+# login Fish запускается внутри выбранной Wayland-сессии и иначе
+# заменял любой выбор на Hyprland.
+# if status is-login && test -z "$WAYLAND_DISPLAY" && test (tty) = /dev/tty1
+#     sleep 2
+#     exec start-hyprland
+# end
 
 source ~/.config/fish/functions/copy.fish
 

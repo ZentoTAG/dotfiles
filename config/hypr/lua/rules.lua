@@ -2,6 +2,14 @@
 -- WINDOW RULES
 -- ============================================================
 
+-- PortProton: лаунчер поверх рабочего стола, не делит тайлинг
+hl.window_rule({
+    name = "portproton-float",
+    match = { class = "^PortProton$" },
+    float = true,
+    center = true,
+})
+
 -- Blobdrop — плавающее окно
 hl.window_rule({
     name = "blobdrop-float",
