@@ -19,6 +19,25 @@ hl.window_rule({
     size = "400 300", -- размер окошка (подгони под себя)
 })
 
+-- Окна scratchpad находятся на специальном workspace и открываются поверх
+-- текущей задачи, не занимая её колонку.
+hl.window_rule({
+    name = "scratchpad-terminal",
+    match = { class = "^kitty-scratchpad$" },
+    workspace = "special:scratchpad",
+    float = true,
+    center = true,
+    size = "1000 650",
+})
+
+hl.window_rule({
+    name = "hyprland-cheatsheet",
+    match = { class = "^kitty-cheatsheet$" },
+    float = true,
+    center = true,
+    size = "1100 780",
+})
+
 -- Окно прогресса копирования/перемещения в Thunar
 hl.window_rule({
     name = "thunar-progress-no-focus",

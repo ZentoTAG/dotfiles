@@ -32,6 +32,7 @@ hl.config({
         fullscreen_on_one_column = true,
         focus_fit_method = 1,  -- 1 = вписывать активное окно в экран
         follow_focus = true,
-        direction = "right"             -- прокручивать ленту при смене фокуса
+        direction = "right",             -- прокручивать ленту при смене фокуса
+        explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
     },
 })
