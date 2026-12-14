@@ -2,8 +2,8 @@ function imgc --description "Интерактивная оптимизация �
     # Необязательный режим для запуска из Thunar; без него остаётся меню.
     set -l requested_mode
     if test "$argv[1]" = --mode
-        if not contains -- "$argv[2]" 1 2 3 4 5
-            printf 'Использование: imgc [--mode 1..5] <файл|папка>...\n' >&2
+        if not contains -- "$argv[2]" 1 2 3 4 5 6
+            printf 'Использование: imgc [--mode 1..6] <файл|папка>...\n' >&2
             return 1
         end
         set requested_mode "$argv[2]"
@@ -67,7 +67,7 @@ function imgc --description "Интерактивная оптимизация �
     end
 
     if test (count $argv) -eq 0
-        printf 'Использование: imgc <файл|папка>...\n'
+        printf 'Использование: imgc [--mode 1..6] <файл|папка>...\n'
         printf 'Примеры: imgc photo.jpg | imgc *.png | imgc ~/Downloads/\n'
         return 1
     end
@@ -150,11 +150,12 @@ function imgc --description "Интерактивная оптимизация �
     set_color normal
 
     set -l choices \
-        "1. Сжать бережно (JPG 92%, PNG без потерь)" \
-        "2. Сжать сильнее (JPG 85%)" \
-        "3. Конвертировать в WebP (качество 90)" \
-        "4. Уменьшить разрешение и конвертировать в WebP (макс. ширина 2560px)" \
-        "5. Просто показать размеры файлов (без изменений)"
+        "1. Сжать бережно (JPG 92%, PNG без потерь, WebP как есть)" \
+        "2. Сжать сильнее (JPG 85%, PNG без потерь, WebP как есть)" \
+        "3. Конвертировать в WebP (качество 95)" \
+        "4. Уменьшить разрешение и конвертировать в WebP (макс. ширина 2560px, качество 95)" \
+        "5. Просто показать размеры файлов (без изменений)" \
+        "6. Конвертировать PNG в WebP без потерь (lossless, медленно)"
     set -l choice
     if test -n "$requested_mode"
         set choice "$choices[$requested_mode]"
@@ -170,27 +171,27 @@ function imgc --description "Интерактивная оптимизация �
 
     set -l action (string sub -l 1 -- "$choice")
     set -l jpeg_q 92
-    set -l webp_q 92
+    set -l webp_q 95
     set -l make_webp 0
     set -l resize_webp 0
+    set -l lossless 0
     set -l dry_run 0
 
     switch "$action"
         case 1
             set jpeg_q 92
-            set webp_q 92
         case 2
             set jpeg_q 85
-            set webp_q 85
         case 3
-            set webp_q 90
             set make_webp 1
         case 4
-            set webp_q 90
             set make_webp 1
             set resize_webp 1
         case 5
             set dry_run 1
+        case 6
+            set make_webp 1
+            set lossless 1
         case '*'
             set_color red
             printf 'Неизвестный пункт меню: %s\n' "$choice"
@@ -216,6 +217,7 @@ function imgc --description "Интерактивная оптимизация �
     set -l planned_outputs
     set -l ok_count 0
     set -l fail_count 0
+    set -l skip_count 0
 
     for src in $sources
         set -l base (path basename -- "$src")
@@ -233,6 +235,15 @@ function imgc --description "Интерактивная оптимизация �
         if test "$dry_run" -eq 1
             set -a sum_names "$base"
             set -a sum_before "$before"
+            continue
+        end
+
+        # Lossless имеет смысл только для PNG: из JPG он сохранил бы и его артефакты
+        if test "$lossless" -eq 1; and test "$ext" != .png
+            set_color yellow
+            printf '  • %s ... пропуск (lossless только для PNG)\n' "$base"
+            set_color normal
+            set skip_count (math "$skip_count + 1")
             continue
         end
 
@@ -290,10 +301,24 @@ function imgc --description "Интерактивная оптимизация �
 
         set -l cmd_status 1
         set -l cmd_output
+        set -l copied 0
 
-        if test "$make_webp" -eq 1; or test "$ext" = .webp
-            # cwebp: JPG/PNG -> WebP, либо пережатие существующего WebP
-            set -l cmd cwebp -quiet -q "$webp_q"
+        if test "$ext" = .webp; and test "$action" != 4
+            # Уже WebP: не пережимаем (потери накапливались бы), просто копия.
+            # Режим 4 исключение: ему нужно уменьшать разрешение.
+            if cp --preserve=mode,timestamps -- "$src" "$tmpdir/$outbase" 2>/dev/null
+                set cmd_status 0
+                set copied 1
+            end
+        else if test "$make_webp" -eq 1
+            set -l cmd
+            if test "$lossless" -eq 1
+                # -z 9: максимум сжатия, медленно (если долго, поставь -z 6)
+                set cmd cwebp -quiet -lossless -z 9
+            else
+                # -m 6: лучшее сжатие, -sharp_yuv: чище цвет на контурах
+                set cmd cwebp -quiet -q "$webp_q" -m 6 -sharp_yuv
+            end
             if test "$resize_webp" -eq 1
                 # down_only не даёт увеличивать картинки, которые уже меньше 2560px
                 set -a cmd -resize 2560 0 -resize_mode down_only
@@ -315,12 +340,12 @@ function imgc --description "Интерактивная оптимизация �
         set -l produced "$tmpdir/$outbase"
         set -l after 0
         set -l success 0
-        set -l kept_original 0
+        set -l kept_original $copied
 
         if test -f "$produced"; and test -s "$produced"
             # Для тех же форматов не даём "оптимизатору" сделать файл больше:
             # если результат не меньше исходника — кладём в optimized копию оригинала.
-            if test "$make_webp" -eq 0
+            if test "$make_webp" -eq 0; and test "$copied" -eq 0
                 set -l produced_size (stat -c %s -- "$produced" 2>/dev/null)
                 if test -n "$produced_size"; and test "$produced_size" -ge "$before"
                     rm -f -- "$produced"
@@ -449,6 +474,12 @@ function imgc --description "Интерактивная оптимизация �
         printf '  Всего: %s файл(ов), %s → %s, экономия %.2f МБ (%.1f%%)\n' \
             "$ok_count" (__imgc_human_size "$total_before") (__imgc_human_size "$total_after") \
             (math "$total_saved / 1048576") "$total_pct"
+    end
+
+    if test "$skip_count" -gt 0
+        set_color yellow
+        printf '  Пропущено: %s (lossless только для PNG)\n' "$skip_count"
+        set_color normal
     end
 
     if test "$fail_count" -gt 0

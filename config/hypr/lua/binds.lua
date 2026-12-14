@@ -106,13 +106,13 @@ hl.bind(mainMod .. " + ALT + U", hl.dsp.exec_cmd(winrule .. " undo"))
 --  СКРИНШОТЫ
 -- ============================================================
 
--- hl.bind("ALT + K",             hl.dsp.exec_cmd("hyprshot -m region -o ~/data/media/screenshots"))
--- hl.bind("ALT + J",             hl.dsp.exec_cmd("hyprshot -m output -o ~/data/media/screenshots"))
--- hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("hyprshot -m window"))
+hl.bind("ALT + K",             hl.dsp.exec_cmd("hyprshot -m region -o ~/data/media/screenshots"))
+hl.bind("ALT + J",             hl.dsp.exec_cmd("hyprshot -m output -o ~/data/media/screenshots"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("hyprshot -m window"))
 
-hl.bind("ALT + K",             hl.dsp.exec_cmd("noctalia msg screenshot-region"))
-hl.bind("ALT + J",             hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("noctalia msg screenshot-window"))
+-- hl.bind("ALT + K",             hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+-- hl.bind("ALT + J",             hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
+-- hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("noctalia msg screenshot-window"))
 
 -- ============================================================
 --  OBS (не менять)

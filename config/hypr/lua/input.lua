@@ -6,6 +6,7 @@ hl.config({
         repeat_delay = 200,
         sensitivity = 0.0,
         accel_profile = "flat",
+        follow_mouse = 0,
         touchpad = { natural_scroll = false },
     },
 })
