@@ -59,7 +59,7 @@ PACMAN_PACKAGES=(
     fish
     micro
     neovim
-    thunar
+    luciole
     thunar-archive-plugin
     tumbler
     ffmpegthumbnailer

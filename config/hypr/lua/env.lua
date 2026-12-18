@@ -34,7 +34,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("http_proxy", "http://127.0.0.1:10808")
 hl.env("https_proxy", "http://127.0.0.1:10808")
 hl.env("all_proxy", "socks5://127.0.0.1:10808")
--- hl.env("no_proxy", "localhost,127.0.0.1,::1,.local,10.0.0.0/8,192.168.0.0/16")
+hl.env("no_proxy", "localhost,127.0.0.1,::1,.local,10.0.0.0/8,192.168.0.0/16")
 
 -- hl.env("LC_TIME", "ru_RU.UTF-8")
 -- hl.env("GBM_BACKEND", "nvidia-drm")
