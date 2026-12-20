@@ -1,0 +1,76 @@
+HYPRLAND CHEATSHEET
+===================
+
+ОСНОВНОЕ
+--------
+SUPER + Return              Терминал
+SUPER + R                   Лаунчер Noctalia
+SUPER + E                   Luciole
+SUPER + F1                  Эта памятка
+SUPER + L                   Заблокировать экран
+SUPER + W                   Меню питания
+SUPER + N                   Control Center
+SUPER + C                   Закрыть окно
+SUPER + F                   Полноэкранный режим
+SUPER + V                   Floating / tiling + центрирование
+SUPER + S                   Показать / скрыть scratchpad
+SUPER + SHIFT + S           Отправить окно в scratchpad
+
+ФОКУС И КОЛОНКИ
+---------------
+SUPER + стрелки             Фокус между окнами / колонками
+SUPER + SHIFT + Left/Right  Переместить окно между колонками
+SUPER + comma / period      Сдвинуть активную колонку
+SUPER + SHIFT + comma       Обменять колонку влево
+SUPER + SHIFT + period      Обменять колонку вправо
+SUPER + SHIFT + C           Центрировать активную колонку
+SUPER + Q                   Следующая ширина: 1/3, 1/2, 2/3, 1
+SUPER + +/-                 Изменить ширину колонки
+SUPER + SHIFT + -           Сбросить ширину на 1/2
+SUPER + Space               Вписать активное окно
+SUPER + ALT + Return        Вынести окно в отдельную колонку
+SUPER + ALT + Left/Right    Consume / expel между колонками
+
+ПЛАВАЮЩИЕ ОКНА
+--------------
+SUPER + V                   Переключить floating и центрировать
+SUPER + CTRL + стрелки      Изменить размер плавающего окна
+SUPER + ALT + стрелки       Переместить плавающее окно
+SUPER + ALT + Space         Переключить фокус tiled / floating
+SUPER + SHIFT + Return      Новый свободный терминал
+
+РАБОЧИЕ СТОЛЫ
+-------------
+SUPER + 1..9                Перейти на рабочий стол
+SUPER + SHIFT + 1..9        Переместить окно на рабочий стол
+SUPER + Tab                 Следующий рабочий стол
+SUPER + SHIFT + Tab         Предыдущий рабочий стол
+SUPER + D                   Чистый рабочий стол / назад
+SUPER + O                   Overview
+
+УТИЛИТЫ
+-------
+ALT + Tab                   Переключатель окон Noctalia
+ALT + K                     Скриншот области
+ALT + J                     Скриншот монитора
+SUPER + Print               Скриншот окна
+SUPER + SHIFT + V           Clipboard Noctalia
+SUPER + SHIFT + W           Выбор обоев
+SUPER + ALT + C             OCR
+SUPER + ALT + W             Создать правило окна
+SUPER + ALT + I             Записать class окна
+SUPER + ALT + P             Применить правило
+SUPER + ALT + U             Отменить последнее правило
+
+ЗВУК
+----
+XF86AudioRaiseVolume        Громкость +
+XF86AudioLowerVolume        Громкость -
+XF86AudioMute               Mute
+
+ВЫХОД
+-----
+SUPER + X                   Показать подсказку выхода
+SUPER + SHIFT + Q           Выйти из Hyprland
+
+Закрыть памятку: Q или ESC

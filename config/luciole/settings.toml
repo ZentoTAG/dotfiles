@@ -1,0 +1,23 @@
+schema_version = 1
+
+[browser]
+center_tabs = true
+chooser_directories_first = true
+chooser_hidden_last = true
+chooser_list_icon_size = 64
+chooser_sort_by = "name"
+chooser_sort_descending = false
+color_scheme = "auto"
+directories_first = true
+grid_icon_size = 64
+group_by = "none"
+hidden_last = false
+show_hidden = false
+show_preview = false
+show_size_caption = true
+sidebar_tree = true
+sidebar_width = 160
+single_click_location_edit = true
+sort_by = "name"
+sort_descending = false
+view_mode = "grid"

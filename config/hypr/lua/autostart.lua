@@ -1,0 +1,11 @@
+local home = os.getenv("HOME")
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("noctalia")
+    hl.exec_cmd(home .. "/data/tools/xraybox/xraybox start")
+    hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
+    hl.exec_cmd("udiskie")
+    -- hl.exec_cmd("[workspace 1 silent] sleep 2 && zen-browser")
+    -- hl.exec_cmd("[workspace 2 silent] sh -c \"sleep 3 && QT_QPA_PLATFORMTHEME=xdgdesktopportal AyuGram\"")
+    hl.exec_cmd("hyprctl reload")
+end)
