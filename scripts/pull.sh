@@ -24,6 +24,7 @@ FOLDERS=(
     qt6ct
     Thunar
     yazi
+    foot
 )
 
 RSYNC_EXCLUDES=(
