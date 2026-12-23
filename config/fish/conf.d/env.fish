@@ -1,6 +1,8 @@
 set -gx EDITOR micro
 set -gx VISUAL micro
 set -gx BROWSER zen-browser
+set -gx TERMINAL foot
+set -gx FILE_MANAGER luciole
 
 set -gx BUN_INSTALL "$HOME/.bun"
 

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Запускает файловый менеджер из ~/.config/fish/conf.d/env.fish (FILE_MANAGER).
+set -euo pipefail
+
+file_manager="${FILE_MANAGER:-$(awk '
+    $1 == "set" && $2 == "-gx" && $3 == "FILE_MANAGER" {
+        value = $4
+        if (value ~ /^".*"$/ || value ~ /^\047.*\047$/) {
+            value = substr(value, 2, length(value) - 2)
+        }
+        print value
+        exit
+    }
+' "$HOME/.config/fish/conf.d/env.fish" 2>/dev/null || true)}"
+file_manager="${file_manager:-luciole}"
+
+exec "$file_manager" "$@"

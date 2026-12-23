@@ -23,7 +23,7 @@ hl.window_rule({
 -- текущей задачи, не занимая её колонку.
 hl.window_rule({
     name = "scratchpad-terminal",
-    match = { class = "^kitty-scratchpad$" },
+    match = { class = "^(term-scratchpad|kitty-scratchpad)$" },
     workspace = "special:scratchpad",
     float = true,
     center = true,
@@ -88,7 +88,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    match = { class = "^(kitty)$" },
+    match = { class = "^(kitty|foot|Alacritty)$" },
     tile = true,
     float = false
 })
@@ -274,8 +274,8 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "kitty-float",
-    match = { class = "kitty-float" },
+    name = "term-float",
+    match = { class = "^(term-float|kitty-float)$" },
     float = true,
     center = true,
     size = "800 600", -- размер окна (можно подогнать)

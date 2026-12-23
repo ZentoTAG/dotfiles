@@ -4,8 +4,8 @@
 
 local mainMod     = "SUPER"
 local home        = os.getenv("HOME")
-local terminal    = "kitty --directory " .. home
-local fileManager = "luciole"
+local terminal    = home .. "/.config/hypr/term"
+local fileManager = home .. "/.config/hypr/file-manager"
 
 local scripts = home .. "/data/dotfiles/scripts"
 local timer   = scripts .. "/timer.sh"
@@ -37,10 +37,10 @@ local function toggle_float_centered()
     end
 end
 
--- Плавающий kitty, который выполняет команду и ждёт нажатия клавиши
+-- Плавающий терминал, который выполняет команду и ждёт нажатия клавиши
 local function float_term_pause(cmd)
     return hl.dsp.exec_cmd(
-        "kitty --class kitty-float -e sh -c '" .. cmd ..
+        terminal .. " --class term-float -e sh -c '" .. cmd ..
         "; echo; read -n 1 -s -r -p \"Нажми любую клавишу для выхода...\"'"
     )
 end
@@ -63,12 +63,12 @@ end
 --  ПРИЛОЖЕНИЯ
 -- ============================================================
 
-hl.bind(mainMod .. " + Return",        hl.dsp.exec_cmd(terminal))
--- hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("kitty --class kitty-float"))
+hl.bind(mainMod .. " + Return",        hl.dsp.exec_cmd(terminal .. " --directory " .. home))
+-- hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(terminal .. " --class term-float"))
 hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd("zen-browser"))
 hl.bind(mainMod .. " + E",             hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + SHIFT + E",     hl.dsp.exec_cmd(fileManager .. " --title=\"Floating Thunar\""))
-hl.bind(mainMod .. " + B",             hl.dsp.exec_cmd("kitty --title btop -e btop"))
+hl.bind(mainMod .. " + SHIFT + E",     hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + B",             hl.dsp.exec_cmd(terminal .. " --title btop -e btop"))
 hl.bind(mainMod .. " + P",             hl.dsp.exec_cmd("libreoffice " .. home .. "/data/docs/расписание.xlsx"))
 
 -- ============================================================
@@ -94,7 +94,7 @@ hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd(ocr))
 hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("hyprwrc"))
 
 -- Таймер: T — запустить, Y — список, S — отмена
-hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd("kitty --class kitty-float --directory " .. home .. " -e " .. timer))
+hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd(terminal .. " --class term-float --directory " .. home .. " -e " .. timer))
 hl.bind(mainMod .. " + ALT + Y", float_term_pause(timer .. " ls"))
 hl.bind(mainMod .. " + ALT + S", float_term_pause(timer .. " cancel"))
 

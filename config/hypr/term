@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Запускает терминал из ~/.config/fish/conf.d/env.fish (TERMINAL).
+# Поддерживаемые значения: kitty, foot, alacritty; значение — имя бинарника.
+set -euo pipefail
+
+read_setting() {
+    local key="$1"
+    awk -v key="$key" '
+        $1 == "set" && $2 == "-gx" && $3 == key {
+            value = $4
+            if (value ~ /^".*"$/ || value ~ /^\047.*\047$/) {
+                value = substr(value, 2, length(value) - 2)
+            }
+            print value
+            exit
+        }
+    ' "$HOME/.config/fish/conf.d/env.fish" 2>/dev/null || true
+}
+
+terminal="${TERMINAL:-$(read_setting TERMINAL)}"
+terminal="${terminal:-kitty}"
+terminal_name="${terminal##*/}"
+
+if ! command -v "$terminal" >/dev/null 2>&1; then
+    printf 'Terminal executable not found: %s\n' "$terminal" >&2
+    exit 127
+fi
+
+translated=()
+while (($#)); do
+    case "$terminal_name:$1" in
+        foot:--directory)
+            shift
+            (($#)) || { echo 'Missing directory after --directory' >&2; exit 2; }
+            translated+=("--working-directory=$1")
+            ;;
+        foot:--directory=*)
+            translated+=("--working-directory=${1#*=}")
+            ;;
+        foot:--class)
+            shift
+            (($#)) || { echo 'Missing class after --class' >&2; exit 2; }
+            translated+=("--app-id=$1")
+            ;;
+        foot:--class=*)
+            translated+=("--app-id=${1#*=}")
+            ;;
+        foot:--title)
+            shift
+            (($#)) || { echo 'Missing title after --title' >&2; exit 2; }
+            translated+=("--title=$1")
+            ;;
+        foot:-e)
+            shift
+            translated+=("$@")
+            break
+            ;;
+        alacritty:--directory)
+            shift
+            (($#)) || { echo 'Missing directory after --directory' >&2; exit 2; }
+            translated+=(--working-directory "$1")
+            ;;
+        alacritty:--directory=*)
+            translated+=(--working-directory "${1#*=}")
+            ;;
+        alacritty:--class)
+            shift
+            (($#)) || { echo 'Missing class after --class' >&2; exit 2; }
+            translated+=(--class "$1")
+            ;;
+        alacritty:--title)
+            shift
+            (($#)) || { echo 'Missing title after --title' >&2; exit 2; }
+            translated+=(--title "$1")
+            ;;
+        *)
+            translated+=("$1")
+            ;;
+    esac
+    shift
+done
+
+exec "$terminal" "${translated[@]}"

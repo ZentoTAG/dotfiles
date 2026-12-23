@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 
 # A small wrapper around the special workspace. It inspects Hyprland's live
-# client list and waits for Kitty to be mapped before toggling the workspace.
+# client list and waits for the configured terminal to map before toggling it.
 set -u
 
 workspace="special:scratchpad"
-class="kitty-scratchpad"
+class="term-scratchpad"
 
 has_scratchpad() {
     hyprctl clients -j 2>/dev/null \
         | jq -e --arg workspace "$workspace" --arg class "$class" \
-            'any(.[]; .class == $class and .workspace.name == $workspace)' \
+            'any(.[]; (.class == $class or .class == "kitty-scratchpad") and .workspace.name == $workspace)' \
         >/dev/null
 }
 
@@ -24,10 +24,10 @@ if has_scratchpad; then
     exit 0
 fi
 
-kitty --class "$class" --title scratchpad --directory "$HOME" \
+"$HOME/.config/hypr/term" --class "$class" --title scratchpad --directory "$HOME" \
     >/dev/null 2>&1 &
 
-# Kitty needs a moment to create its Wayland surface and the window rule needs
+# The terminal needs a moment to create its Wayland surface and the window rule needs
 # to move it to the special workspace. Do not start another Kitty meanwhile.
 for _ in $(seq 1 50); do
     if has_scratchpad; then
