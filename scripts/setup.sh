@@ -39,7 +39,7 @@ PACMAN_PACKAGES=(
     cpio
     pkgconf
     hyprland
-    niri
+    # niri
     adw-gtk-theme
     rsync
     zoxide
@@ -59,9 +59,10 @@ PACMAN_PACKAGES=(
     fish
     micro
     neovim
-    luciole
-    thunar-archive-plugin
-    tumbler
+    foot
+    # luciole
+    # thunar-archive-plugin
+    # tumbler
     ffmpegthumbnailer
     ark
     swayimg                 # лёгкий Wayland-просмотрщик (прописан в mimeapps.list)

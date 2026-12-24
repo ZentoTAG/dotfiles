@@ -1,4 +1,4 @@
--- ============================================================
+-- -- ============================================================
 -- ANIMATIONS
 -- ============================================================
 
@@ -36,3 +36,39 @@ hl.config({
         explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
     },
 })
+
+-- -- ============================================================
+-- -- ANIMATIONS (отключены ради быстродействия)
+-- -- ============================================================
+-- 
+-- hl.config({
+--     animations = {
+--         enabled = false,
+--     },
+--     general = {
+--         layout = "scrolling",
+--     },
+--     misc = {
+--         animate_manual_resizes = false,
+--         animate_mouse_windowdragging = false,
+--     },
+--     dwindle = {
+--         preserve_split = true,
+--     },
+--     scrolling = {
+--         column_width = 0.5,
+--         fullscreen_on_one_column = true,
+--         focus_fit_method = 1,   -- 1 = вписывать активное окно в экран
+--         follow_focus = true,    -- прокручивать ленту при смене фокуса
+--         direction = "right",
+--         explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
+--     },
+-- })
+-- 
+-- hl.config({
+--     decoration = {
+--         blur = { enabled = false },
+--         shadow = { enabled = false },
+--     },
+-- })
+-- 
