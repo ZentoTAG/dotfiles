@@ -45,6 +45,11 @@ folder_icons = list(SOURCE.glob("folder*.svg"))
 if not folder_icons:
     sys.exit(f"No folder SVG icons found in {SOURCE}; keeping the existing icon theme")
 
+# Luciole и GTK ищут иконку папки как inode-directory, а не folder
+inode_dir = SOURCE.parent / "mimetypes" / "inode-directory.svg"
+if inode_dir.exists():
+    folder_icons.append(inode_dir)
+
 places = THEME / "scalable" / "places"
 places.mkdir(parents=True, exist_ok=True)
 for source in folder_icons:

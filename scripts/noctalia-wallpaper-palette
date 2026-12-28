@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Генерирует кастомную палитру Noctalia из текущих обоев, где hover
+# берётся из primary_container (оттенок акцента), а не из tertiary.
+set -euo pipefail
+
+PALETTE_NAME="wallpaper-accent"
+PALETTE_DIR="$HOME/.config/noctalia/palettes"
+PALETTE_FILE="$PALETTE_DIR/$PALETTE_NAME.json"
+
+img="$(noctalia msg wallpaper-get 2>/dev/null | head -n1)"
+if [[ -z "$img" || ! -f "$img" ]]; then
+    echo "noctalia-wallpaper-palette: wallpaper not found: ${img:-<empty>}" >&2
+    exit 1
+fi
+
+tmpdir="$(mktemp -d)"
+trap 'rm -rf "$tmpdir"' EXIT
+
+noctalia theme "$img" --both --pure-black --scheme m3-content -o "$tmpdir/pal.json" >/dev/null 2>&1
+
+conv='
+  def conv:
+    {primary, on_primary, secondary, on_secondary, tertiary, on_tertiary,
+     error, on_error, surface, on_surface, surface_container,
+     on_surface_variant, outline_variant,
+     hover: .primary_container, on_hover: .on_primary_container,
+     terminal: {
+       normal: {
+         black: .terminal_normal_black, red: .terminal_normal_red,
+         green: .terminal_normal_green, yellow: .terminal_normal_yellow,
+         blue: .terminal_normal_blue, magenta: .terminal_normal_magenta,
+         cyan: .terminal_normal_cyan, white: .terminal_normal_white
+       },
+       bright: {
+         black: .terminal_bright_black, red: .terminal_bright_red,
+         green: .terminal_bright_green, yellow: .terminal_bright_yellow,
+         blue: .terminal_bright_blue, magenta: .terminal_bright_magenta,
+         cyan: .terminal_bright_cyan, white: .terminal_bright_white
+       },
+       foreground: .terminal_foreground, background: .terminal_background,
+       selection_fg: .terminal_selection_fg, selection_bg: .terminal_selection_bg,
+       cursor_text: .terminal_cursor_text, cursor: .terminal_cursor
+     }};
+  {version: 2, dark: (.dark | conv), light: (.light | conv)}
+'
+jq "$conv" "$tmpdir/pal.json" > "$tmpdir/palette.json"
+
+mkdir -p "$PALETTE_DIR"
+mv "$tmpdir/palette.json" "$PALETTE_FILE"
+
+noctalia msg color-scheme-set custom "$PALETTE_NAME" >/dev/null
+noctalia msg templates-apply >/dev/null 2>&1 || true
