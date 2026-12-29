@@ -25,6 +25,7 @@ FOLDERS=(
     Thunar
     yazi
     foot
+    noctalia
 )
 
 RSYNC_EXCLUDES=(

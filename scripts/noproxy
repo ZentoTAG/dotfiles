@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Запуск команды без прокси (очищает все переменные окружения с "proxy" в имени).
+# Пример: noproxy npx programma
+
+if (( $# == 0 )); then
+    echo "Использование: noproxy <команда> [аргументы...]" >&2
+    exit 1
+fi
+
+while IFS= read -r var; do
+    case "${var,,}" in
+        *proxy*) unset "$var" ;;
+    esac
+done < <(compgen -e)
+
+exec "$@"

@@ -331,6 +331,20 @@ require("lazy").setup({
         opts = {},
     },
     {
+        "MeanderingProgrammer/render-markdown.nvim",
+        dependencies = {
+            "nvim-treesitter/nvim-treesitter",
+            "nvim-tree/nvim-web-devicons",
+        },
+        ft = { "markdown" },
+        opts = {
+            latex = { enabled = true }, -- убери, если нужны формулы
+        },
+        keys = {
+            { "<leader>m", "<cmd>RenderMarkdown toggle<CR>", ft = "markdown", desc = "Markdown: рендер вкл/выкл" },
+        },
+    },
+    {
         "hrsh7th/nvim-cmp",
         dependencies = {
             "hrsh7th/cmp-nvim-lsp",
